@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+# Local secrets (gateway keys etc.)
+appsettings.Local.json
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+.claude/

@@ -1,0 +1,61 @@
+@host = http://localhost:5179
+
+### Health
+GET {{host}}/health
+
+### Customers in QA with at least two chequing accounts that are free to use
+GET {{host}}/customers/search?environment=Qa&accountType=Chequing&minAccounts=2&status=Available
+
+### All customers (default limit 10)
+GET {{host}}/customers/search
+
+### Bad value -> 400 with allowed values listed
+GET {{host}}/customers/search?environment=Prod
+
+### Get one
+GET {{host}}/customers/CUST-0001
+
+### Create
+POST {{host}}/customers
+Content-Type: application/json
+
+{
+  "firstName": "Iris",
+  "lastName": "Newbie",
+  "dateOfBirth": "1990-06-15",
+  "province": "ON",
+  "segment": "Retail",
+  "environment": "Qa",
+  "accounts": [
+    { "type": "Chequing", "balance": 500.00 },
+    { "type": "Chequing", "balance": 25.00 }
+  ]
+}
+
+### ---- Reservations ----
+
+### Reserve customers for a user (all-or-nothing)
+POST {{host}}/reservations
+Content-Type: application/json
+
+{
+  "customerIds": ["CUST-0001", "CUST-0006"],
+  "reservedBy": "jdoe",
+  "purpose": "Two-chequing transfer test",
+  "durationDays": 3
+}
+
+### Reserving an already-held customer -> 409 with who holds it
+POST {{host}}/reservations
+Content-Type: application/json
+
+{ "customerIds": ["CUST-0005"], "reservedBy": "jdoe" }
+
+### My active reservations
+GET {{host}}/reservations?reservedBy=jdoe
+
+### Full history for one customer (including released)
+GET {{host}}/reservations?customerId=CUST-0002&activeOnly=false
+
+### Release a reservation (row is kept, releasedAt is set)
+DELETE {{host}}/reservations/RES-0003

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Agent.Runtime/Agent.Runtime.csproj" />
+    <Project Path="src/Ai.Gateway/Ai.Gateway.csproj" />
+    <Project Path="src/FakeTdm.Api/FakeTdm.Api.csproj" />
+    <Project Path="src/Tdm.McpServer/Tdm.McpServer.csproj" />
+  </Folder>
+</Solution>
